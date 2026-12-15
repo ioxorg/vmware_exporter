@@ -1,0 +1,7 @@
+/target
+.DS_Store
+.env
+/config.yml
+/metrics.txt
+*.log
+.idea

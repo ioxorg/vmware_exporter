@@ -1,0 +1,12 @@
+vmware_exporter (Rust)
+
+This project is an independent rewrite in Rust of the Prometheus exporter
+https://github.com/pryorda/vmware_exporter (version 0.18.4, BSD-3-Clause),
+originally forked from https://github.com/rverchere/vmware_exporter.
+
+No upstream source code was copied. The metric names, label names, endpoints,
+CLI flags and configuration format are reproduced from the upstream external
+contract so that existing Prometheus scrape configs, alerts and dashboards keep
+working. The upstream copyright notice is retained in LICENSE:
+
+  Copyright (c) 2017, Remi Verchere

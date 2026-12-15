@@ -1,0 +1,1 @@
+{"value":[{"tag_id":"urn:vmomi:InventoryServiceTag:ff351728-a17f-4616-95bd-ea03ff5987ce:GLOBAL","object_ids":[{"type":"VirtualMachine","id":"vm-54"},{"type":"HostSystem","id":"host-37"}]},{"tag_id":"urn:vmomi:InventoryServiceTag:7e59718b-99c5-40be-8996-bddee318105f:GLOBAL","object_ids":[{"type":"VirtualMachine","id":"vm-54"}]}]}

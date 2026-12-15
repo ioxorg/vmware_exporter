@@ -1,0 +1,20 @@
+[package]
+name = "vmware-exporter-domain"
+description = "Pure vSphere exporter domain model, metric catalog and ports"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+rstest.workspace = true
+tokio.workspace = true

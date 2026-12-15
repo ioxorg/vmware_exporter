@@ -1,0 +1,60 @@
+[workspace]
+resolver = "3"
+members = ["crates/domain", "crates/application", "crates/infrastructure", "crates/exporter"]
+
+[workspace.package]
+version = "0.1.0"
+authors = ["Alireza <ioxorg@pm.me>"]
+edition = "2024"
+license = "BSD-3-Clause"
+rust-version = "1.85"
+repository = "https://github.com/ioxorg/vmware_exporter"
+
+[workspace.dependencies]
+vmware-exporter-domain = { path = "crates/domain" }
+vmware-exporter-application = { path = "crates/application" }
+vmware-exporter-infrastructure = { path = "crates/infrastructure" }
+
+anyhow = "1"
+async-trait = "0.1"
+axum = "0.8"
+clap = { version = "4", features = ["derive"] }
+futures = "0.3"
+quick-xml = { version = "0.38", features = ["serialize"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "cookies", "json", "gzip"] }
+secrecy = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+time = { version = "0.3", features = ["parsing"] }
+serde_norway = "0.9"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "signal", "net"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# dev
+insta = { version = "1", features = ["filters"] }
+proptest = "1"
+rstest = "0.26"
+wiremock = "0.6"
+
+[workspace.lints.rust]
+future_incompatible = "warn"
+nonstandard_style = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = 10 }
+redundant_clone = { level = "deny", priority = 9 }
+pedantic = { level = "warn", priority = 3 }
+module_name_repetitions = { level = "allow", priority = 5 }
+missing_errors_doc = { level = "allow", priority = 5 }
+must_use_candidate = { level = "allow", priority = 5 }
+cast_precision_loss = { level = "allow", priority = 5 }
+float_cmp = { level = "allow", priority = 5 }
+assert_is_empty = { level = "allow", priority = 5 }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

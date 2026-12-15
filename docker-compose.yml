@@ -1,0 +1,23 @@
+# Quick start:
+#   cp config.example.yml config.yml        # set vsphere_host / vsphere_user
+#   echo 'VSPHERE_PASSWORD=...' > .env      # kept out of config.yml (see .gitignore)
+#   docker compose up -d
+#   curl localhost:9272/metrics
+#
+# `image` is pulled from GitHub Container Registry once the publish-image workflow has run;
+# without it, `docker compose up --build` builds the image from this directory.
+services:
+  vmware-exporter:
+    image: ghcr.io/ioxorg/vmware_exporter:latest
+    build: .
+    command: ["--config=/etc/vmware_exporter/config.yml", "--merge-env"]
+    environment:
+      VSPHERE_PASSWORD: ${VSPHERE_PASSWORD:?set VSPHERE_PASSWORD in .env}
+    volumes:
+      - ./config.yml:/etc/vmware_exporter/config.yml:ro
+    ports:
+      - "9272:9272"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

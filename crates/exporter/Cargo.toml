@@ -1,0 +1,40 @@
+[package]
+name = "vmware-exporter"
+description = "vmware_exporter binary"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "vmware_exporter"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vmware_exporter"
+path = "src/main.rs"
+
+[dependencies]
+vmware-exporter-domain.workspace = true
+vmware-exporter-application.workspace = true
+vmware-exporter-infrastructure.workspace = true
+anyhow.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+clap.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+reqwest.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+wiremock.workspace = true

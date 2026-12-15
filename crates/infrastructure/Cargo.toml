@@ -1,0 +1,33 @@
+[package]
+name = "vmware-exporter-infrastructure"
+description = "vSphere SOAP/REST adapters, config loader and Prometheus encoder"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+vmware-exporter-domain.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+quick-xml.workspace = true
+reqwest.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_norway.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+proptest.workspace = true
+rstest.workspace = true
+wiremock.workspace = true
+tokio = { workspace = true, features = ["test-util"] }

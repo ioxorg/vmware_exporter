@@ -1,0 +1,15 @@
+default:
+  vsphere_host: vcenter.example.com     # optional: otherwise ?target= on /metrics
+  vsphere_user: readonly@vsphere.local
+  vsphere_password: CHANGE_ME           # or VSPHERE_PASSWORD with --merge-env
+  ignore_ssl: false                     # true only for self-signed certificates
+  specs_size: 5000
+  fetch_custom_attributes: false
+  fetch_tags: false
+  fetch_alarms: false
+  collect_only: {vms: true, vmguests: true, datastores: true, hosts: true, snapshots: true}
+  allowed_targets: []                   # restrict ?target= (empty = any, like upstream)
+  scrape_timeout: 30                    # seconds for the whole scrape
+  cache_ttl: 0                          # serve a finished scrape again for N seconds (0 = off)
+  metadata_ttl: 300                     # keep hierarchy, custom field and alarm names for N seconds
+  # vm_perf_counters / host_perf_counters: default = all 24 of each; [] disables that kind
